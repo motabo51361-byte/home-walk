@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="theme-color" content="#f7f5ee">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' data: blob:; frame-src 'self' about: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>回家走走｜私人住宅漫遊</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23384e40'/%3E%3Cpath d='M6 19 20 8 34 19M10 17V31H30V17M17 31V22H23V31' fill='none' stroke='%23f9e6bc' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#f8f6ef;color:#25382f}
+body,input,button{font:16px/1.55 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+body{--ink:#314b3c;--muted:#646b62;--edge:#c8c9bc;--paper:#f8f6ef;--accent:#935535}
+[hidden]{display:none!important}button{cursor:pointer;border:0;background:none;color:inherit;padding:0;touch-action:manipulation}
+button:disabled{cursor:progress;opacity:.7}button:focus-visible{outline:3px solid #c59259;outline-offset:3px}button svg,button span{pointer-events:none}
+svg{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+#gate{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:50% 50%}
+.scene{margin:0;position:relative;overflow:hidden;background:#8c8370}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 52%}
+.sheet{display:grid;align-items:center;justify-items:center;padding:52px clamp(30px,6vw,116px);position:relative;background:linear-gradient(130deg,#fbfaf6,#f5f2e9)}
+form{width:min(100%,402px)}
+.brand{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.25em;font-weight:600;color:#455c4d}
+.brand svg{height:38px;width:38px;stroke-width:1.4}
+h1{font-family:"Songti TC","PMingLiU","Noto Serif TC",serif;font-size:clamp(48px,4.2vw,72px);letter-spacing:.14em;line-height:1.25;margin:25px 0 12px -2px;font-weight:500}
+.lead{color:var(--muted);margin:0 0 33px;font-size:15px;letter-spacing:.055em;line-height:1.8}
+label{display:block;letter-spacing:.09em;font-size:14px;font-weight:600;margin:0 0 9px}
+input{display:block;min-width:0;width:100%;height:54px;border:1px solid var(--edge);border-radius:10px;background:#ffffffaa;color:#24372c;padding:0 15px;outline:none;letter-spacing:.045em;transition:box-shadow .15s}
+input::placeholder{color:#787e74;letter-spacing:.02em;font-size:15px;opacity:1}
+input:focus{border-color:#607865;box-shadow:0 0 0 3px #415d441a;background:#fff}
+input[aria-invalid=true]{border-color:#ac5b43}
+.challenge{display:flex;align-items:center;justify-content:space-between;margin:21px 0 8px}
+.challenge label{margin:0}.refresh{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#3e5c4a;padding:6px 1px}
+.refresh:hover{text-decoration:underline}.refresh svg{height:17px;width:17px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,44%);gap:12px;align-items:center}
+#code{font-size:20px;letter-spacing:.18em;font-variant-numeric:tabular-nums}
+#captcha{width:100%;height:54px;display:block;border-radius:10px;border:1px solid #dedbcd;cursor:pointer;background:#eeeade}
+#warning{font-size:14px;color:#943b28;margin:0;min-height:40px;display:flex;align-items:center;line-height:1.5}
+#enter{width:100%;background:var(--ink);color:#fffdf5;height:55px;border-radius:11px;letter-spacing:.105em;font-weight:600;display:flex;align-items:center;justify-content:center;gap:14px;transition:background .2s}
+#enter svg{width:22px;height:22px;transition:transform .2s}#enter:enabled:hover{background:#253f31}#enter:enabled:hover svg{transform:translateX(4px)}
+.note{margin:21px 0 0;display:flex;justify-content:center;align-items:center;gap:7px;color:var(--muted);font-size:13px;letter-spacing:.045em}
+.note svg{width:16px;height:16px}
+#tour{display:block;border:0;position:fixed;inset:0;width:100%;height:100%;background:#23342c}
+body.visiting{overflow:hidden}
+#lock{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);right:calc(env(safe-area-inset-right,0px) + 26px);border-radius:28px;display:flex;align-items:center;border:1px solid #ffffff38;gap:7px;z-index:2;color:#fffdf4;background:#1d2921e6;font-size:13px;letter-spacing:.08em;padding:10px 15px}
+#lock svg{width:16px;height:16px}
+@media(min-width:1660px){#gate{grid-template-columns:min(53vw,95vh) auto}}
+@media(max-width:970px){#gate{grid-template-columns:44% 56%}.sheet{padding:42px 7%}.lead{letter-spacing:0}}
+@media(max-width:740px) and (orientation:portrait){
+ #gate{display:flex;flex-direction:column}.scene{height:clamp(142px,27svh,305px)}.scene img{object-position:50% 41%}
+ .sheet{flex:1;padding:28px 7% max(24px,env(safe-area-inset-bottom,0px));align-content:center}
+ form{width:min(100%,435px)}.brand{font-size:12px;gap:8px}.brand svg{width:30px;height:30px}
+ h1{font-size:43px;margin:12px 0 8px}.lead{font-size:14px;margin-bottom:21px}
+ .challenge{margin:15px 0 6px}input,#captcha{height:50px}.pair{gap:9px;grid-template-columns:minmax(0,1fr) 45%}
+ .note{margin-top:15px;font-size:12px}#warning{min-height:36px}#enter{height:51px}
+}
+@media(max-height:745px) and (orientation:portrait){.scene{height:20svh}.sheet{padding:19px 6%}h1{font-size:37px;margin:8px 0}.lead{margin-bottom:14px}.challenge{margin-top:10px}.note{margin-top:12px}}
+@media(max-width:375px){.sheet{padding-left:5%;padding-right:5%}input{padding:0 10px}input::placeholder{font-size:14px}.note{letter-spacing:0}}
+@media(max-height:610px) and (orientation:landscape){
+ #gate{grid-template-columns:40% 60%}.sheet{padding:16px 8%}.brand,.note{display:none}h1{font-size:36px;margin:0 0 4px}.lead{margin:0 0 12px;font-size:13px}
+ label{font-size:13px;margin-bottom:4px}.challenge{margin:6px 0 3px}
+ #warning{min-height:29px;font-size:13px}input,#captcha,#enter{height:43px}.pair{gap:8px;grid-template-columns:minmax(0,1fr) 45%}
+}
+@media(pointer:coarse),(max-width:760px){#lock{bottom:calc(env(safe-area-inset-bottom,0px) + 7px);right:calc(env(safe-area-inset-right,0px) + 14px);padding:6px 12px;font-size:12px}}
+</style></head>
+<body>
+<main id="gate">
+<figure class="scene" aria-hidden="true"><img src="window.jpg" alt=""></figure>
+<section class="sheet" aria-label="入內驗證">
+<form id="access" novalidate autocomplete="off" method="post">
+<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><circle cx="27" cy="11" r="3.1" fill="#bd7545" stroke="none"/><path d="M6 25 17 13 31 27M18.5 21.5l6-5L35 26M11 29h18M15 32h10"/></svg>私人住宅漫遊</div>
+<h1>回家走走</h1>
+<p class="lead">請輸入屋主的中文姓名與圖形驗證碼。</p>
+<label for="guest">屋主姓名</label>
+<input id="guest" type="text" autocomplete="off" spellcheck="false" placeholder="請輸入中文姓名" maxlength="32" enterkeyhint="next" required aria-describedby="warning">
+<div class="challenge"><label for="code">圖形驗證碼</label><button type="button" id="refresh" class="refresh" title="換一張驗證碼"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11a9 9 0 0 0-16-5L3 9 M3 3v6h6m-6 4a9 9 0 0 0 16 5l2-3m0 6v-6h-6"/></svg>換一張</button></div>
+<div class="pair"><input id="code" inputmode="numeric" type="text" maxlength="5" autocomplete="off" placeholder="輸入 5 位數字" enterkeyhint="go" required aria-describedby="warning"><canvas id="captcha" width="360" height="108" role="img" aria-label="五位數圖形驗證碼，點圖換一張"></canvas></div>
+<div id="warning" role="status" aria-live="polite"></div>
+<noscript>請開啟瀏覽器的 JavaScript，才能進行驗證與漫遊。</noscript>
+<button id="enter" type="submit" disabled><span id="enterText">進入漫遊</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+<p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>姓名只在這台裝置上驗證</p>
+</form></section>
+</main>
+<button id="lock" hidden title="結束漫遊並重新上鎖"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>上鎖</button>
+<script>(()=>{
+'use strict';
+const el=id=>document.getElementById(id),guest=el('guest'),code=el('code'),image=el('captcha'),form=el('access'),warn=el('warning');
+const cfg={"rounds":600000,"salt":"JR5JWedkxQoEkjOOglnQDg==","iv":"Ba8Y02A2t6HHGJpj","bytes":3783422,"asset":"walk-8a59659ec090da39.bin"};
+function unpack(x){const str=atob(x),arr=new Uint8Array(str.length);for(let i=0;i<str.length;i++)arr[i]=str.charCodeAt(i);return arr}
+let answer='',busy=false,sequence=0;
+const supported=!!(window.crypto?.subtle&&window.TextEncoder&&window.TextDecoder);
+function challenge(){
+ const g=image.getContext('2d'),random=()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296;
+ let digits;do{digits=String(Math.floor(random()*100000)).padStart(5,'0')}while(digits===answer);
+ answer=digits;code.value='';
+ g.fillStyle='#eeeade';g.fillRect(0,0,360,108);
+ for(let i=0;i<210;i++){
+  g.fillStyle=i%3===0?'#a7a48180':'#66756436';g.beginPath();g.arc(random()*360,random()*108,random()*2.4+.3,0,Math.PI*2);g.fill()
+ }
+ for(let i=0;i<4;i++){
+  g.strokeStyle=i%2?'#8b765352':'#436b584f';g.lineWidth=1.5+random()*2.2;
+  g.beginPath(); g.moveTo(-4,random()*102);g.bezierCurveTo(120,random()*120,240,random()*110,364,random()*108);g.stroke()
+ }
+ for(let i=0;i<5;i++){
+  g.save();g.translate(52+i*64+random()*10-5,55+random()*11-5.5);g.rotate((random()-.5)*.47);
+  g.font='bold '+(64+Math.floor(random()*7))+'px '+(random()>.55?'Georgia,serif':'Arial,sans-serif');
+  g.textBaseline='middle';g.textAlign='center';g.fillStyle=['#294735','#5e4837','#394933','#2d4646'][Math.floor(random()*4)];
+  g.fillText(digits[i],0,3);g.restore()
+ }
+}
+function state(working){
+ busy=working;
+ for(const c of [guest,code,el('refresh'),el('enter')])c.disabled=working||!supported;
+ el('enterText').textContent=working?'驗證中…':'進入漫遊'
+}
+function clearNotice(){
+ warn.textContent='';guest.removeAttribute('aria-invalid');code.removeAttribute('aria-invalid')
+}
+function retry(msg,target){
+ state(false);challenge();clearNotice();warn.textContent=msg;
+ target.setAttribute('aria-invalid','true');target.focus()
+}
+function reset(){
+ sequence++;el('tour')?.remove();form.reset();guest.value=code.value='';document.body.classList.remove('visiting');
+ el('gate').hidden=false;el('lock').hidden=true;clearNotice();state(false);challenge();
+ if(!supported)warn.textContent='請用新版瀏覽器透過 HTTPS 網址開啟本頁。'
+}
+function refresh(){if(busy)return;clearNotice();challenge();(guest.value.trim()?code:guest).focus()}
+el('lock').onclick=reset;el('refresh').onclick=image.onclick=refresh;
+guest.addEventListener('input',clearNotice);code.addEventListener('input',clearNotice);
+guest.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();code.focus()}};
+async function payload(){
+ if(cfg.data)return unpack(cfg.data);
+ const r=await fetch(cfg.asset,{credentials:'omit',referrerPolicy:'no-referrer'});
+ if(!r.ok)throw Error('unavailable');
+ const data=await r.arrayBuffer();if(data.byteLength!==cfg.bytes)throw Error('incomplete');
+ return data
+}
+form.onsubmit=async e=>{
+ e.preventDefault();
+ if(busy||!supported)return;
+ const name=guest.value.trim().normalize('NFC');
+ if(!name){retry('請輸入屋主姓名，並填寫新驗證碼。',guest);return}
+ if(code.value.trim().normalize('NFKC')!==answer){retry('請重新輸入圖中的五位數字。',code);return}
+ const id=++sequence;state(true);clearNotice();answer='';code.value='';
+ let plain;
+ try{
+  const subtle=crypto.subtle, enc=new TextEncoder();
+  const base=await subtle.importKey('raw',enc.encode(name),'PBKDF2',false,['deriveKey']);
+  const spec={name:'PBKDF2',salt:unpack(cfg.salt),iterations:cfg.rounds,hash:'SHA-256'};
+  const [key,data]=await Promise.all([subtle.deriveKey(spec,base,{name:'AES-GCM',length:256},false,['decrypt']),payload()]);
+  if(id!==sequence)return;
+  try{plain=await subtle.decrypt({name:'AES-GCM',iv:unpack(cfg.iv),tagLength:128},key,data)}
+  catch(err){if(id===sequence){guest.value='';retry('姓名驗證未通過，請重新輸入。',guest)}return}
+  if(id!==sequence)return;
+  const frame=document.createElement('iframe');frame.id='tour';frame.title='回家走走 ‧ 第一人稱漫遊';frame.referrerPolicy='no-referrer';
+  frame.srcdoc=new TextDecoder().decode(plain);new Uint8Array(plain).fill(0);
+  guest.value=code.value='';form.reset();el('gate').hidden=true;el('lock').hidden=false;document.body.classList.add('visiting');
+  document.body.append(frame);frame.contentWindow.focus()
+ }catch(err){if(id===sequence)retry('暫時無法載入漫遊，請檢查連線後重試。',code)}
+};
+window.addEventListener('pagehide',reset);
+window.addEventListener('pageshow',e=>{if(e.persisted)reset();else{guest.value='';code.value=''}});
+reset()
+})();
+</script>
+</body></html>
