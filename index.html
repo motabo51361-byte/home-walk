@@ -63,6 +63,10 @@ body.visiting{overflow:hidden}
  #warning{min-height:29px;font-size:13px}input,#captcha,#enter{height:43px}.pair{gap:8px;grid-template-columns:minmax(0,1fr) 45%}
 }
 @media(pointer:coarse),(max-width:760px){#lock{bottom:calc(env(safe-area-inset-bottom,0px) + 7px);right:calc(env(safe-area-inset-right,0px) + 14px);padding:6px 12px;font-size:12px}}
+.release{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:0 7px;margin:10px 0 0}
+#latest{color:var(--ink);font-size:12px;padding:4px 2px;text-decoration:underline;text-underline-offset:3px}
+.updated{display:block;text-align:center;font-size:12px;letter-spacing:.035em;color:var(--muted);margin:0;font-variant-numeric:tabular-nums}
+@media(max-height:745px){.release{margin-top:5px}}
 </style></head>
 <body>
 <main id="gate">
@@ -80,13 +84,23 @@ body.visiting{overflow:hidden}
 <noscript>請開啟瀏覽器的 JavaScript，才能進行驗證與漫遊。</noscript>
 <button id="enter" type="submit" disabled><span id="enterText">進入漫遊</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
 <p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>姓名只在這台裝置上驗證</p>
+<div class="release"><time class="updated" datetime="2026-12-25T21:23:06+08:00">更新時間　2026/12/25 21:23（台灣時間）</time><button type="button" id="latest" hidden title="重新載入最新版本">重新載入</button></div>
 </form></section>
 </main>
 <button id="lock" hidden title="結束漫遊並重新上鎖"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>上鎖</button>
 <script>(()=>{
 'use strict';
 const el=id=>document.getElementById(id),guest=el('guest'),code=el('code'),image=el('captcha'),form=el('access'),warn=el('warning');
-const cfg={"rounds":600000,"salt":"JR5JWedkxQoEkjOOglnQDg==","iv":"Ba8Y02A2t6HHGJpj","bytes":3783422,"asset":"walk-8a59659ec090da39.bin"};
+const cfg={"rounds":600000,"salt":"0H2ECuwgv5c3R/+/GMnauA==","iv":"71KB8qXo9xYJ1Chv","bytes":4767456,"asset":"walk-9874085007c25e5d.bin"};
+if(!cfg.data){
+ const latest=el('latest');
+ latest.hidden=false;
+ latest.onclick=()=>{
+  if(busy)return;
+  const fresh=new URL(location.pathname,location.origin);
+  fresh.searchParams.set('v',Date.now());location.replace(fresh.href)
+ }
+}
 function unpack(x){const str=atob(x),arr=new Uint8Array(str.length);for(let i=0;i<str.length;i++)arr[i]=str.charCodeAt(i);return arr}
 let answer='',busy=false,sequence=0;
 const supported=!!(window.crypto?.subtle&&window.TextEncoder&&window.TextDecoder);
