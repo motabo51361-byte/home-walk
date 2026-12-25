@@ -84,14 +84,14 @@ body.visiting{overflow:hidden}
 <noscript>請開啟瀏覽器的 JavaScript，才能進行驗證與漫遊。</noscript>
 <button id="enter" type="submit" disabled><span id="enterText">進入漫遊</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
 <p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>姓名只在這台裝置上驗證</p>
-<div class="release"><time class="updated" datetime="2026-12-25T21:23:06+08:00">更新時間　2026/12/25 21:23（台灣時間）</time><button type="button" id="latest" hidden title="重新載入最新版本">重新載入</button></div>
+<div class="release"><time class="updated" datetime="2026-12-25T21:37:44+08:00">更新時間　2026/12/25 21:37（台灣時間）</time><button type="button" id="latest" hidden title="重新載入最新版本">重新載入</button></div>
 </form></section>
 </main>
 <button id="lock" hidden title="結束漫遊並重新上鎖"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>上鎖</button>
 <script>(()=>{
 'use strict';
 const el=id=>document.getElementById(id),guest=el('guest'),code=el('code'),image=el('captcha'),form=el('access'),warn=el('warning');
-const cfg={"rounds":600000,"salt":"0H2ECuwgv5c3R/+/GMnauA==","iv":"71KB8qXo9xYJ1Chv","bytes":4767456,"asset":"walk-9874085007c25e5d.bin"};
+const cfg={"rounds":600000,"salt":"YNjOUqYx6xbPr7Xloc08oA==","iv":"fN8kOug2hHunY0+t","bytes":4767716,"asset":"walk-f33c53d6047c67c5.bin"};
 if(!cfg.data){
  const latest=el('latest');
  latest.hidden=false;
